@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Server Error</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      background:#0f172a;
+      font-family:Arial, sans-serif;
+      color:white;
+      position:relative;
+    }
+
+    .background{
+      position:absolute;
+      width:100%;
+      height:100%;
+      z-index:-2;
+      background:
+        radial-gradient(circle at top left,#2563eb 0%,transparent 30%),
+        radial-gradient(circle at bottom right,#7c3aed 0%,transparent 30%),
+        #0f172a;
+    }
+
+    .glow{
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:rgba(59,130,246,0.15);
+      filter:blur(120px);
+      border-radius:50%;
+      animation:move 8s infinite alternate ease-in-out;
+      z-index:-1;
+    }
+
+    @keyframes move{
+      from{
+        transform:translate(-100px,-50px);
+      }
+      to{
+        transform:translate(100px,50px);
+      }
+    }
+
+    .container{
+      width:90%;
+      max-width:700px;
+      padding:60px;
+      text-align:center;
+      border-radius:28px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      box-shadow:0 15px 40px rgba(0,0,0,0.4);
+    }
+
+    .error-code{
+      font-size:140px;
+      font-weight:bold;
+      line-height:1;
+      margin-bottom:20px;
+
+      background:linear-gradient(to right,#60a5fa,#c084fc);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .title{
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .message{
+      font-size:18px;
+      line-height:1.8;
+      color:#cbd5e1;
+      margin-bottom:40px;
+    }
+
+    .buttons{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:15px 34px;
+      border:none;
+      border-radius:14px;
+      cursor:pointer;
+      text-decoration:none;
+      color:white;
+      font-weight:bold;
+      transition:0.3s;
+      font-size:16px;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,#2563eb,#7c3aed);
+      box-shadow:0 10px 30px rgba(37,99,235,0.4);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-5px);
+      box-shadow:0 15px 40px rgba(37,99,235,0.6);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .btn-secondary:hover{
+      background:rgba(255,255,255,0.15);
+      transform:translateY(-5px);
+    }
+
+    .status{
+      margin-top:35px;
+      color:#94a3b8;
+      font-size:14px;
+      letter-spacing:1px;
+    }
+
+    @media(max-width:768px){
+
+      .error-code{
+        font-size:90px;
+      }
+
+      .title{
+        font-size:30px;
+      }
+
+      .message{
+        font-size:16px;
+      }
+
+      .container{
+        padding:40px 25px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="glow"></div>
+
+<div class="container">
+
+  <div class="error-code">
+    500
+  </div>
+
+  <div class="title">
+    Internal Server Error
+  </div>
+
+  <div class="message">
+    Something went wrong while processing your request.
+    Our infrastructure team has been notified and is
+    currently working to restore the service.
+  </div>
+
+  <div class="buttons">
+
+    <a href="/" class="btn btn-primary">
+      Return Home
+    </a>
+
+    <a href="#" class="btn btn-secondary">
+      Contact Support
+    </a>
+
+  </div>
+
+  <div class="status">
+    ERROR CODE: 500 • CLOUD PLATFORM RESPONSE FAILURE
+  </div>
+
+</div>
+
+</body>
+</html>
